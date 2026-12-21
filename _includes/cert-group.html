@@ -1,0 +1,6 @@
+{% assign cg = include.group %}<div>
+  <h3 class="cert-group">{{ cg.group }} <span>{{ cg.items.size }}</span></h3>
+  <ul class="certs" role="list">
+    {% for c in cg.items %}<li>{% if c.url %}<a class="certs__name" href="{{ c.url }}">{{ c.name }}{% include icon.html name="external" %}</a>{% else %}<span class="certs__name">{{ c.name }}</span>{% endif %}<span class="certs__meta">{{ c.by }}{% if c.date %}, {{ c.date }}{% endif %}</span></li>{% endfor %}
+  </ul>
+</div>

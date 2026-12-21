@@ -6,6 +6,7 @@ title: Abhishek Mukherjee, product manager
 
 <div class="wrap wrap--wide">
   <section class="intro" aria-label="Introduction">
+    <div class="intro-text">
     <div class="intro-id">
       {% if site.photo != "" %}<img class="mk-avatar" src="{{ site.photo | relative_url }}" alt="Abhishek Mukherjee">{% endif %}
       <div>
@@ -14,7 +15,7 @@ title: Abhishek Mukherjee, product manager
       </div>
     </div>
     <h1>Product manager who builds what he specs.</h1>
-    <p class="lede">I own platform and AI products for enterprise software used by around 60 large companies. I started as a software engineer four years ago.</p>
+    <p class="lede">Four years ago I was writing the code. <mark class="mk-mark">Now I decide what gets built:</mark> platform and AI products that took about 60% of workflow requests off the services team, doubled engineering velocity, and run for around 60 enterprise customers.</p>
     <ul class="mk-status">
       {% if site.availability != "" %}<li><span class="mk-status__dot" aria-hidden="true"></span>{{ site.availability }}</li>{% endif %}
       <li><span>{{ site.location }}<span data-local-wrap hidden>, where it's&nbsp;<span data-local-time="{{ site.timezone }}"></span></span></span></li>
@@ -26,6 +27,8 @@ title: Abhishek Mukherjee, product manager
       {% if site.linkedin != "" %}<li><a class="mk-iconlink mk-iconlink--bare" href="{{ site.linkedin }}" aria-label="LinkedIn" title="LinkedIn" data-goatcounter-click="hero-linkedin" data-goatcounter-title="Intro: LinkedIn">{% include icon.html name="linkedin" %}</a></li>{% endif %}
       {% if site.github != "" %}<li><a class="mk-iconlink mk-iconlink--bare" href="{{ site.github }}" aria-label="GitHub" title="GitHub" data-goatcounter-click="hero-github" data-goatcounter-title="Intro: GitHub">{% include icon.html name="github" %}</a></li>{% endif %}
     </ul>
+    </div>
+    <div class="intro-art">{% include teams-map.html %}</div>
   </section>
 
   <section class="section" aria-label="At a glance">

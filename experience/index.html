@@ -34,17 +34,22 @@ description: Four roles at one company, from software engineer to product manage
     </section>
   </div>
 
-  <section class="section" aria-labelledby="cert-heading">
-    <h2 id="cert-heading">Licenses and certifications</h2>
-    <div class="cert-groups">
-      {% for g in site.data.credentials.certifications %}
-      <div>
-        <h3 class="cert-group">{{ g.group }}</h3>
-        <ul class="certs" role="list">
-          {% for c in g.items %}<li><span class="certs__name">{{ c.name }}</span><span class="certs__meta">{{ c.by }}{% if c.date %}, {{ c.date }}{% endif %}</span></li>{% endfor %}
-        </ul>
-      </div>
-      {% endfor %}
+  <section class="section" id="certifications" aria-labelledby="cert-heading">
+    {% assign cert_total = 0 %}{% assign cert_more = 0 %}{% for g in site.data.credentials.certifications %}{% assign cert_total = cert_total | plus: g.items.size %}{% unless g.featured %}{% assign cert_more = cert_more | plus: g.items.size %}{% endunless %}{% endfor %}
+    <div class="section-head">
+      <h2 id="cert-heading">Licenses and certifications</h2>
+      <p class="section-note cert-count">{{ cert_total }} in all</p>
     </div>
+    <div class="cert-groups">
+      {% for g in site.data.credentials.certifications %}{% if g.featured %}{% include cert-group.html group=g %}{% endif %}{% endfor %}
+    </div>
+    {% if cert_more > 0 %}
+    <details class="cert-more">
+      <summary><span class="cert-more__show">Show {{ cert_more }} more</span><span class="cert-more__hide">Show fewer</span></summary>
+      <div class="cert-groups">
+        {% for g in site.data.credentials.certifications %}{% unless g.featured %}{% include cert-group.html group=g %}{% endunless %}{% endfor %}
+      </div>
+    </details>
+    {% endif %}
   </section>
 </div>

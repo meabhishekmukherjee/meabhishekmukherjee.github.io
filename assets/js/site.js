@@ -110,6 +110,16 @@
     requestAnimationFrame(step);
   }
 
+  // Links to other sites (booking, LinkedIn, GitHub, credentials) open in a new tab, so the visitor keeps this page.
+  // Pages on this site open in the same tab, so Back works as expected. Email opens the mail app as usual.
+  document.querySelectorAll('a[href^="http"]').forEach(function (a) {
+    if (a.host === location.host) return;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    if (a.hasAttribute('aria-label')) { if (!/new tab/.test(a.getAttribute('aria-label'))) a.setAttribute('aria-label', a.getAttribute('aria-label') + ' (opens in a new tab)'); }
+    else if (!a.querySelector('.mk-vh-inline')) { var s = document.createElement('span'); s.className = 'mk-vh-inline'; s.textContent = ' (opens in a new tab)'; a.appendChild(s); }
+  });
+
   // Work page: search and filters
   var list = document.getElementById('work-list');
   if (!list) return;

@@ -1,0 +1,19 @@
+{% comment %}Homepage art: Product at the centre, the six teams around it, with work moving between them.
+Six fixed slots on a circle (radius 140 in a 400 x 400 box), clockwise from the top.{% endcomment %}{% assign tm_x = "200,321,321,200,79,79" | split: "," %}{% assign tm_y = "60,130,270,340,270,130" | split: "," %}{% assign tm_dx = "0,121,121,0,-121,-121" | split: "," %}{% assign tm_dy = "-140,-70,70,140,70,-70" | split: "," %}
+<figure class="teams" aria-labelledby="teams-cap">
+  <svg class="teams__svg" viewBox="0 0 400 400" role="img" aria-label="Product at the centre, working with {{ site.data.teams | join: ', ' }}">
+    <circle class="teams__ring" cx="200" cy="200" r="140"/>
+    <g class="teams__orbit">
+      {% for t in site.data.teams limit: 6 %}{% assign i = forloop.index0 %}<line class="teams__spoke" x1="200" y1="200" x2="{{ tm_x[i] }}" y2="{{ tm_y[i] }}"/>{% endfor %}
+      <g class="teams__pulses" aria-hidden="true">
+        {% for t in site.data.teams limit: 6 %}{% assign i = forloop.index0 %}{% assign dx = tm_dx[i] %}{% assign dy = tm_dy[i] %}{% assign d1 = i | times: 0.7 %}<circle class="teams__pulse" cx="200" cy="200" r="3.5"><animateMotion id="tp{{ i }}a" dur="1.6s" begin="{{ d1 }}s;tp{{ i }}b.end+2.4s" path="M0,0 L{{ dx }},{{ dy }}" fill="freeze"/></circle><circle class="teams__pulse teams__pulse--back" cx="200" cy="200" r="3"><animateMotion id="tp{{ i }}b" dur="1.6s" begin="tp{{ i }}a.end+0.3s" path="M{{ dx }},{{ dy }} L0,0" fill="freeze"/></circle>{% endfor %}
+      </g>
+      {% for t in site.data.teams limit: 6 %}{% assign i = forloop.index0 %}{% assign w = t | size | times: 7.4 | plus: 26 %}{% assign hw = w | divided_by: 2.0 %}
+      <g class="teams__node" transform="translate({{ tm_x[i] }},{{ tm_y[i] }})"><g class="teams__label"><rect x="-{{ hw }}" y="-15" width="{{ w }}" height="30" rx="15"/><text text-anchor="middle" dy="0.35em">{{ t }}</text></g></g>{% endfor %}
+    </g>
+    <circle class="teams__core-halo" cx="200" cy="200" r="54"/>
+    <circle class="teams__core" cx="200" cy="200" r="44"/>
+    <text class="teams__core-text" x="200" y="200" text-anchor="middle" dy="0.35em">Product</text>
+  </svg>
+  <figcaption id="teams-cap" class="teams__cap">The teams I work across</figcaption>
+</figure>

@@ -29,8 +29,18 @@
     if (window.portfolioTrack) window.portfolioTrack('theme-' + t, 'Theme: ' + t);
   });
 
+  // Apply the saved choice to this page. Needed when the browser shows a page again from its
+  // back/forward cache (it keeps the theme the page had when you left), and when another tab changes it.
+  function sync() {
+    var t = saved();
+    if (t) root.setAttribute('data-theme', t); else root.removeAttribute('data-theme');
+    paint();
+  }
+  window.addEventListener('pageshow', sync);
+  window.addEventListener('storage', function (e) { if (e.key === 'theme') sync(); });
+
   if (media && media.addEventListener) {
     media.addEventListener('change', function () { if (!saved()) paint(); });
   }
-  paint();
+  sync();
 })();
