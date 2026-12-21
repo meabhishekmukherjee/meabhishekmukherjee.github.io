@@ -1,0 +1,77 @@
+---
+layout: default
+title: Abhishek Mukherjee, product manager
+---
+{% include ordered-work.html %}
+
+<div class="wrap wrap--wide">
+  <section class="intro" aria-label="Introduction">
+    <div class="intro-id">
+      {% if site.photo != "" %}<img class="mk-avatar" src="{{ site.photo | relative_url }}" alt="Abhishek Mukherjee">{% endif %}
+      <div>
+        <p class="intro-name">Abhishek Mukherjee</p>
+        <p class="intro-role">{{ site.role_line }}</p>
+      </div>
+    </div>
+    <h1>Product manager who builds what he specs.</h1>
+    <p class="lede">I own platform and AI products for enterprise software used by around 60 large companies. I started as a software engineer four years ago.</p>
+    <ul class="mk-status">
+      {% if site.availability != "" %}<li><span class="mk-status__dot" aria-hidden="true"></span>{{ site.availability }}</li>{% endif %}
+      <li><span>{{ site.location }}<span data-local-wrap hidden>, where it's&nbsp;<span data-local-time="{{ site.timezone }}"></span></span></span></li>
+    </ul>
+    <ul class="mk-iconlinks intro-actions">
+      {% if site.booking_url != "" %}<li><a class="mk-iconlink mk-iconlink--primary" href="{{ site.booking_url }}" data-goatcounter-click="hero-book" data-goatcounter-title="Intro: book a call">{% include icon.html name="calendar" %}{{ site.booking_label }}</a></li>{% endif %}
+      {% if site.email != "" %}<li><a class="mk-iconlink{% if site.booking_url == "" %} mk-iconlink--primary{% endif %}" href="mailto:{{ site.email }}" data-goatcounter-click="hero-email" data-goatcounter-title="Intro: email">{% include icon.html name="mail" %}Email</a></li>{% endif %}
+      {% if site.resume_pdf != "" %}<li><a class="mk-iconlink" href="{{ site.resume_pdf | relative_url }}" data-goatcounter-click="hero-resume" data-goatcounter-title="Intro: resume">Resume</a></li>{% endif %}
+      {% if site.linkedin != "" %}<li><a class="mk-iconlink mk-iconlink--bare" href="{{ site.linkedin }}" aria-label="LinkedIn" title="LinkedIn" data-goatcounter-click="hero-linkedin" data-goatcounter-title="Intro: LinkedIn">{% include icon.html name="linkedin" %}</a></li>{% endif %}
+      {% if site.github != "" %}<li><a class="mk-iconlink mk-iconlink--bare" href="{{ site.github }}" aria-label="GitHub" title="GitHub" data-goatcounter-click="hero-github" data-goatcounter-title="Intro: GitHub">{% include icon.html name="github" %}</a></li>{% endif %}
+    </ul>
+  </section>
+
+  <section class="section" aria-label="At a glance">
+    <dl class="mk-stats">
+      {% for s in site.data.stats %}<div><dt>{{ s.label }}</dt><dd>{{ s.value }}</dd></div>{% endfor %}
+    </dl>
+  </section>
+
+  <section class="section" id="work" aria-labelledby="work-heading">
+    <div class="section-head">
+      <h2 id="work-heading">Selected work</h2>
+      <a class="mk-link section-link" href="{{ '/work/' | relative_url }}">All {{ ordered.size }} pieces of work</a>
+    </div>
+    {% if ordered.size == 0 %}
+      <p class="section-note">Case studies are on their way.</p>
+    {% else %}
+    {% for ch in site.data.story %}
+    {% assign picks = "" | split: "" %}{% for f in ch.home %}{% assign u = "/case-studies/" | append: f | append: "/" %}{% assign hit = ordered | where: "url", u %}{% assign picks = picks | concat: hit %}{% endfor %}
+    {% if picks.size > 0 %}
+    <section class="chapter" aria-labelledby="ch-{{ forloop.index }}">
+      <h3 class="chapter__title" id="ch-{{ forloop.index }}"><span class="chapter__num">{{ forloop.index }}</span>{{ ch.title }}</h3>
+      <p class="chapter__line">{{ ch.line }}</p>
+      <ul class="mk-cards" role="list">
+        {% assign first_chapter = forloop.first %}
+        {% for s in picks %}{% if picks.size == 1 %}{% assign cls = "is-lead" %}{% else %}{% assign cls = "" %}{% endif %}{% if first_chapter and forloop.first %}{% assign mark = true %}{% else %}{% assign mark = false %}{% endif %}{% include card.html item=s class=cls source="home" mark=mark %}{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+    {% endfor %}
+    {% endif %}
+  </section>
+
+  <section class="section" aria-labelledby="exp-heading">
+    <div class="section-head">
+      <h2 id="exp-heading">Experience</h2>
+      <a class="mk-link section-link" href="{{ '/experience/' | relative_url }}">Full experience</a>
+    </div>
+    {% for co in site.data.experience %}{% include experience-company.html company=co %}{% endfor %}
+  </section>
+
+  <section class="section contact" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Let's talk</h2>
+    <p class="section-note">Bring a messy requirement, and I'll show you how I'd break it down.</p>
+    <ul class="mk-iconlinks">
+      {% if site.booking_url != "" %}<li><a class="mk-iconlink mk-iconlink--primary" href="{{ site.booking_url }}" data-goatcounter-click="contact-book" data-goatcounter-title="Contact: book a call">{% include icon.html name="calendar" %}{{ site.booking_label }}</a></li>{% endif %}
+      {% if site.email != "" %}<li><button type="button" class="mk-iconlink" data-copy="{{ site.email }}">{% include icon.html name="mail" %}<span data-copy-label>Copy email</span></button></li>{% endif %}
+    </ul>
+  </section>
+</div>

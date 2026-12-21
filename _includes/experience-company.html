@@ -1,0 +1,23 @@
+{% comment %}One company with its roles, LinkedIn style. include.full shows each role's points, skills and work.{% endcomment %}{% assign co = include.company %}
+<article class="xp">
+  <header class="xp__head">
+    <div>
+      <h3 class="xp__company">{{ co.company }}</h3>
+      <p class="xp__meta">Full-time, <span data-dur-start="{{ co.start }}" data-dur-end="{{ co.end }}">{% include ym.html v=co.start %} to {% include ym.html v=co.end %}</span>{% if co.place %}<br>{{ co.place }}{% endif %}</p>
+    </div>
+  </header>
+  {% if include.full and co.about %}<p class="xp__about">{{ co.about }}</p>{% endif %}
+  <ol class="xp__roles" role="list">
+    {% for r in co.roles %}
+    <li class="xp__role{% if r.end == 'present' %} is-current{% endif %}">
+      <h4 class="xp__title">{{ r.title }}</h4>
+      <p class="xp__dates">{% include ym.html v=r.start %} to {% include ym.html v=r.end %}<span class="xp__dur" data-dur-start="{{ r.start }}" data-dur-end="{{ r.end }}"></span></p>
+      {% if r.summary %}<p class="xp__summary">{{ r.summary }}</p>{% endif %}
+      {% if include.full %}
+      {% if r.points %}<ul class="xp__points">{% for pt in r.points %}<li>{{ pt }}</li>{% endfor %}</ul>{% endif %}
+      {% if r.skills %}<ul class="mk-chips xp__skills" aria-label="Skills">{% for sk in r.skills %}<li class="mk-chip">{{ sk }}</li>{% endfor %}</ul>{% endif %}
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</article>

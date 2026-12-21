@@ -1,0 +1,49 @@
+# Your experience, LinkedIn style, from the master resume. Newest first.
+# start/end are year-month; end: present for the current role. Durations are worked out on the page.
+# Roles and responsibilities only. Project results live in the case studies, not here.
+- company: ZINFI Technologies
+  about: Partner relationship management platform for large enterprises. A Leader in The Forrester Wave™ for Partner Marketing Automation Platforms, Q2 2025.
+  start: 2022-04
+  end: present
+  place: India, hybrid
+  roles:
+    - title: Product Manager
+      start: 2026-02
+      end: present
+      summary: Promoted from product owner. Product strategy for the platform, and AI platform strategy across the company.
+      points:
+        - Own the strategy and roadmap for the four platform products, with a wider charter for AI platform strategy across the company.
+        - Lead the company's AI tooling for engineering and product, building Claude Skills, MCP connectors and plugins into daily work.
+        - Make the call on enterprise customer requests, deciding what becomes part of the product and what stays paid services work.
+        - Hold decision authority in my product areas, vet large initiatives with leadership and present executive reviews.
+      skills: [AI platform strategy, Claude Skills and MCP, Roadmapping, Executive communication]
+    - title: Product Owner, Platform
+      start: 2024-04
+      end: 2026-02
+      summary: Owned the platform, and built its customer-facing products from scratch.
+      points:
+        - Built and owned four customer-facing platform products from scratch, for workflow automation, integrations, reporting and content.
+        - Ran agile delivery as a certified product owner (PSPO I), owning the backlog, epics, user stories and acceptance criteria, sprint planning and reviews with the engineering pods.
+        - Wrote the product lifecycle the product team works in, and onboarded every new member of the product team.
+        - Led internal platform work on cross-team visibility and an AI knowledge assistant.
+        - Set up feature readiness frameworks, rollout gates, SLAs, quality bars and product telemetry.
+      skills: [Platform product strategy, Agile and Scrum, Release readiness, Telemetry and KPIs]
+    - title: Product Analyst
+      start: 2023-04
+      end: 2024-04
+      summary: Product and business analysis across partner enablement, marketing automation, incentives and content.
+      points:
+        - Turned business needs into functional requirements, user stories and wireframes.
+        - Set up agile delivery for the product team, improving forecasting accuracy and resource use.
+        - Built company-wide analytics dashboards for investment planning and delivery performance.
+        - Ran qualitative and quantitative research to guide backlog priorities and UX improvements.
+      skills: [Requirements and discovery, Business analysis, Wireframing, Analytics dashboards]
+    - title: Software Engineer
+      start: 2022-04
+      end: 2023-04
+      summary: Backend engineering on the multi-tenant platform.
+      points:
+        - Built backend APIs and services for the multi-tenant partner relationship management platform.
+        - Built reporting modules and internal tools.
+        - Contributed to platform modernization that reduced operational overhead.
+      skills: [Backend APIs, Multi-tenant SaaS, Reporting]

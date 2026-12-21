@@ -1,0 +1,58 @@
+# Site settings. Edit these, push, and the site updates.
+title: Abhishek Mukherjee
+description: Product manager who builds what he specs. Platform and AI products in B2B SaaS.
+author: Abhishek Mukherjee
+url: "https://meabhishekmukherjee.github.io"
+baseurl: ""
+
+# You
+role_line: "Product manager, platform and AI"
+photo: ""            # no photo for now (keeps the site lighter). To add one later: "/assets/img/abhishek.jpg", square, under 200 KB.
+location: "India"
+timezone: "Asia/Kolkata"   # used to show your local time to visitors
+availability: ""     # e.g. "Open to product roles". Empty hides the badge.
+
+# Contact. Leave a value empty ("") to hide it.
+email: "akmukherjee35@gmail.com"
+linkedin: "https://www.linkedin.com/in/meabhishekmukherjee/"
+github: "https://github.com/meabhishekmukherjee"
+resume_pdf: ""       # e.g. "/assets/Abhishek-Mukherjee-Resume.pdf"
+booking_url: "https://calendar.app.google/PvYEbFeBRpGAuDYh8"      # your Google Calendar booking page link
+booking_label: "Book a call"
+
+# Homepage
+repo_url: "https://github.com/meabhishekmukherjee/meabhishekmukherjee.github.io"   # every case study links to its folder here
+repo_branch: main
+
+# Visit counting with GoatCounter (no cookies). Paste your code; "" turns it off.
+goatcounter: ""
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-optional-front-matter
+  - jekyll-readme-index
+  - jekyll-relative-links
+
+defaults:
+  - scope:
+      path: "case-studies"
+    values:
+      layout: case-study
+      type: case-study
+      kind: Case study
+      hidden: false
+  - scope:
+      path: ""
+    values:
+      layout: page
+
+exclude:
+  - .DS_Store
+  - Gemfile
+  - Gemfile.lock

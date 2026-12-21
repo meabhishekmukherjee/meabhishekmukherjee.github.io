@@ -1,0 +1,4 @@
+{% comment %}
+  Builds `ordered`: every visible case study in the order of _data/story.yml,
+  then any not in the story, by title. Hidden work is left out.
+{% endcomment %}{% assign studies = site.pages | where: "type", "case-study" | where: "hidden", false | sort: "title" %}{% assign ordered = "" | split: "" %}{% assign seen = "|" %}{% for ch in site.data.story %}{% for f in ch.work %}{% assign u = "/case-studies/" | append: f | append: "/" %}{% assign hit = studies | where: "url", u %}{% if hit.size > 0 %}{% assign ordered = ordered | concat: hit %}{% assign seen = seen | append: u | append: "|" %}{% endif %}{% endfor %}{% endfor %}{% for s in studies %}{% assign key = "|" | append: s.url | append: "|" %}{% unless seen contains key %}{% assign one = studies | where: "url", s.url %}{% assign ordered = ordered | concat: one %}{% endunless %}{% endfor %}

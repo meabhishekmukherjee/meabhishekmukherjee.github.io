@@ -1,0 +1,1 @@
+{% if include.v == "present" %}Present{% else %}{% assign ym_p = include.v | split: "-" %}{% assign ym_m = "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec" | split: "," %}{% assign ym_i = ym_p[1] | minus: 1 %}{{ ym_m[ym_i] }} {{ ym_p[0] }}{% endif %}

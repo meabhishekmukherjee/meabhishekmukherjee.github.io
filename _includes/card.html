@@ -1,0 +1,18 @@
+{% assign it = include.item %}{% assign slug = it.title | slugify %}{% assign k = it.kpis | first %}{% include repo-link.html item=it %}
+{% assign card_folder = it.url | remove_first: "/case-studies/" | remove: "/" %}<li class="{{ include.class }}" data-folder="{{ card_folder }}" data-areas="{{ it.tags | join: '|' | escape }}" data-search="{{ it.title | escape }} {{ it.headline | escape }} {{ it.tags | join: ' ' | escape }} {{ it.skills | join: ' ' | escape }} {{ it.knowledge | join: ' ' | escape }} {{ it.tools | join: ' ' | escape }}">
+  <article class="mk-card">
+    <div class="mk-card__cover">
+      {% if it.cover and it.cover != "" %}<img src="{{ it.cover | relative_url }}" alt="" loading="lazy">
+      {% else %}<div class="mk-autocover">{% if k %}{% if k.kind and k.kind != "" %}<span class="mk-autocover__kind">{{ k.kind }}</span>{% endif %}<span class="mk-autocover__value">{% if include.mark %}<mark class="mk-mark">{{ k.value }}</mark>{% else %}{{ k.value }}{% endif %}</span><span class="mk-autocover__label">{{ k.label }}</span>{% endif %}</div>{% endif %}
+    </div>
+    <div class="mk-card__body">
+      {% if it.kind and it.kind != "" and it.kind != "Case study" %}<span class="mk-card__kind">{{ it.kind }}</span>{% endif %}
+      <h3 class="mk-card__title"><a class="mk-card__link" href="{{ it.url | relative_url }}" data-goatcounter-click="{{ include.source }}-card-{{ slug }}" data-goatcounter-title="{{ include.source }}: {{ it.title }}">{{ it.title }}</a></h3>
+      <p class="mk-card__text">{{ it.headline }}</p>
+      <div class="mk-card__foot">
+        {% if it.tags and it.tags != "" %}<ul class="mk-chips" aria-label="Areas">{% for t in it.tags limit: 3 %}<li class="mk-chip">{{ t }}</li>{% endfor %}</ul>{% endif %}
+        <a class="mk-card__repo" href="{{ rl_href }}" aria-label="{{ it.title }} on GitHub" title="On GitHub: {{ rl_label }}" data-goatcounter-click="{{ include.source }}-repo-{{ slug }}" data-goatcounter-title="{{ include.source }}: {{ it.title }} on GitHub">{% include icon.html name="github" %}</a>
+      </div>
+    </div>
+  </article>
+</li>

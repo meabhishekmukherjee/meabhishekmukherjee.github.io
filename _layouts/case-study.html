@@ -1,0 +1,92 @@
+---
+layout: default
+---
+{% assign slug = page.title | slugify %}
+{% include ordered-work.html %}
+{% assign folder = page.url | remove_first: "/case-studies/" | remove: "/" %}
+{% assign chapter = nil %}{% assign chapter_no = 0 %}{% assign chapter_pos = 0 %}
+{% for ch in site.data.story %}{% if ch.work contains folder %}{% assign chapter = ch %}{% assign chapter_no = forloop.index %}{% for f in ch.work %}{% if f == folder %}{% assign chapter_pos = forloop.index %}{% endif %}{% endfor %}{% endif %}{% endfor %}
+{% assign idx = -1 %}
+{% for s in ordered %}{% if s.url == page.url %}{% assign idx = forloop.index0 %}{% endif %}{% endfor %}
+{% assign nidx = idx | plus: 1 %}
+{% if nidx >= ordered.size %}{% assign nidx = 0 %}{% endif %}
+{% assign next = ordered[nidx] %}
+{% assign next_folder = next.url | remove_first: "/case-studies/" | remove: "/" %}{% assign next_chapter = nil %}{% assign next_chapter_no = 0 %}
+{% for ch in site.data.story %}{% if ch.work contains next_folder %}{% assign next_chapter = ch %}{% assign next_chapter_no = forloop.index %}{% endif %}{% endfor %}
+{% capture mark %}<mark class="mk-mark">{{ page.marker }}</mark>{% endcapture %}
+
+{% capture personas_html %}{% if page.personas %}
+<section class="cs-section" id="who" aria-labelledby="who-heading">
+  <h2 id="who-heading">Who it's for</h2>
+  <ul class="mk-personas" role="list">
+    {% for p in page.personas %}<li class="mk-persona"><div class="mk-persona__name">{{ p.name }}</div><div class="mk-persona__role">{{ p.role }}</div><p class="mk-persona__needs">{{ p.needs }}</p></li>{% endfor %}
+  </ul>
+</section>{% endif %}{% endcapture %}
+
+{% capture swim_html %}{% if page.swimlane %}
+<section class="cs-section cs-section--wide" id="how" aria-labelledby="how-heading">
+  <h2 id="how-heading">{{ page.swimlane.title | default: "How it works" }}</h2>
+  {% assign lanes = page.swimlane.lanes %}
+  <div class="mk-swim" role="figure" aria-label="{{ page.swimlane.steps.size }} steps across {{ lanes.size }} lanes">
+    <div class="mk-swim__grid" style="--lanes:{{ lanes.size }}">
+      {% for l in lanes %}<div class="mk-swim__head">{{ l }}</div>{% endfor %}
+      {% for l in lanes %}<div class="mk-swim__cell mk-swim__pad{% if forloop.first %} is-first{% endif %}"></div>{% endfor %}
+      {% for st in page.swimlane.steps %}{% assign n = forloop.index %}{% for l in lanes %}<div class="mk-swim__cell{% if forloop.first %} is-first{% endif %}">{% if st.lane == l %}<div class="mk-step{% if st.human %} is-human{% endif %}"><span class="mk-step__lane">{{ st.lane }}</span><b>{{ n }}</b><span>{{ st.text }}{% if st.human %}<span class="mk-vh"> (done by a person)</span>{% endif %}</span></div>{% endif %}</div>{% endfor %}{% endfor %}
+      {% for l in lanes %}<div class="mk-swim__cell mk-swim__pad{% if forloop.first %} is-first{% endif %}"></div>{% endfor %}
+    </div>
+  </div>
+  {% assign human_steps = page.swimlane.steps | where: "human", true %}{% if human_steps.size > 0 %}<p class="mk-swim__note">Steps with a dark border are done by a person.</p>{% endif %}
+</section>{% endif %}{% endcapture %}
+
+<article class="wrap wrap--wide page cs">
+  {% include back.html href="/work/" label="Back to work" %}
+  <p class="cs-kind">{% if chapter %}<a href="{{ '/work/' | relative_url }}#wch-{{ chapter_no }}">Chapter {{ chapter_no }}: {{ chapter.title }}</a>{% else %}{{ page.kind | default: "Case study" }}{% endif %}</p>
+  <h1>{{ page.title }}</h1>
+  <p class="lede">{% if page.marker and page.marker != "" %}{{ page.headline | replace: page.marker, mark }}{% else %}{{ page.headline }}{% endif %}</p>
+
+  {% if page.kpis %}
+  <ul class="mk-kpis cs-kpis" id="impact" role="list" aria-label="Key numbers">
+    {% for k in page.kpis %}<li class="mk-kpi"><span class="mk-kpi__value">{{ k.value }}</span><span class="mk-kpi__label">{{ k.label }}</span>{% if k.kind %}<span class="mk-kpi__kind">{{ k.kind }}</span>{% endif %}</li>{% endfor %}
+  </ul>
+  {% if page.impact and page.impact != "" %}<p class="cs-value"><span class="cs-value__label">Value to the organization</span>{{ page.impact }}</p>{% endif %}
+  {% endif %}
+
+  <div class="cs-meta" id="stack">
+    <dl class="mk-stack cs-stack">
+      {% if page.skills.size > 0 %}<div><dt>Skills</dt><dd><ul class="mk-chips">{% for i in page.skills %}<li class="mk-chip">{{ i }}</li>{% endfor %}</ul></dd></div>{% endif %}
+      {% if page.knowledge.size > 0 %}<div><dt>Knowledge</dt><dd><ul class="mk-chips">{% for i in page.knowledge %}<li class="mk-chip">{{ i }}</li>{% endfor %}</ul></dd></div>{% endif %}
+      {% if page.tools.size > 0 %}<div><dt>Tools</dt><dd><ul class="mk-chips">{% for i in page.tools %}<li class="mk-chip">{{ i }}</li>{% endfor %}</ul></dd></div>{% endif %}
+      {% if page.team and page.team != "" %}<div><dt>Team</dt><dd class="cs-plain">{{ page.team }}</dd></div>{% endif %}
+      {% include repo-link.html item=page %}<div><dt>Source</dt><dd class="cs-plain"><a class="cs-repo" href="{{ rl_href }}" data-goatcounter-click="study-repo-{{ slug }}" data-goatcounter-title="Case study: {{ page.title }} on GitHub">{% include icon.html name="github" %}<span>{{ rl_label }}</span></a></dd></div>
+    </dl>
+  </div>
+
+  {% if page.demo and page.demo != "" %}
+  <p class="cs-demo"><a class="mk-iconlink" href="{{ page.demo | relative_url }}" data-goatcounter-click="study-demo-{{ slug }}" data-goatcounter-title="{{ page.title }}: prototype">Open the prototype</a></p>
+  {% endif %}
+
+  {% if page.youtube and page.youtube != "" %}
+  <div class="mk-video cs-video" id="walkthrough"><div id="yt-player" data-video-id="{{ page.youtube }}" data-slug="{{ slug }}" data-title="{{ page.title }}"></div></div>
+  {% if page.video_note and page.video_note != "" %}<p class="mk-video__caption">{{ page.video_note }}</p>{% endif %}
+  {% elsif page.video and page.video != "" %}
+  <div class="mk-video cs-video" id="walkthrough"><iframe src="{{ page.video }}" title="Walkthrough of {{ page.title }}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+  {% if page.video_note and page.video_note != "" %}<p class="mk-video__caption">{{ page.video_note }}</p>{% endif %}
+  {% elsif page.cover and page.cover != "" %}
+  <p class="cs-video"><img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | default: page.title }}"></p>
+  {% endif %}
+
+  <div class="mk-prose cs-prose">
+    {% if content contains "<!-- personas -->" or content contains "<!-- swimlane -->" %}
+      {{ content | replace: "<!-- personas -->", personas_html | replace: "<!-- swimlane -->", swim_html }}
+    {% else %}
+      {{ content }}{{ personas_html }}{{ swim_html }}
+    {% endif %}
+  </div>
+
+  {% if ordered.size > 1 and next.url != page.url %}
+  <nav class="next" aria-label="Next case study">
+    <p class="next-label">{% if nidx == 0 %}Back to the start{% elsif next_chapter and next_chapter_no != chapter_no %}Next chapter: {{ next_chapter.title }}{% else %}Next in this chapter{% endif %}</p>
+    <a href="{{ next.url | relative_url }}" data-goatcounter-click="next-{{ next.title | slugify }}" data-goatcounter-title="Next: {{ next.title }}">{{ next.title }}</a>
+  </nav>
+  {% endif %}
+</article>

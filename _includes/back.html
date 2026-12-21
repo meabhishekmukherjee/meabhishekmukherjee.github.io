@@ -1,0 +1,1 @@
+{% comment %}A clear way back. Without the script it goes to `href`; with it, it returns to the page the visitor came from and says which.{% endcomment %}<p class="back"><a class="mk-back" href="{{ include.href | relative_url }}" data-back data-back-fallback="{{ include.label }}">{% include icon.html name="arrow-left" %}<span data-back-label>{{ include.label }}</span></a></p>

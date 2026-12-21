@@ -1,0 +1,74 @@
+---
+layout: default
+title: About
+permalink: /about/
+description: A product manager in India who started as the engineer, and how he works.
+---
+<div class="wrap wrap--wide page about">
+  {% include back.html href="/" label="Back to home" %}
+
+  <section class="about-hero">
+    <h1>I started as the engineer. Now I decide what gets built.</h1>
+    <p class="lede">I'm a product manager in India, working on platform and AI products for large enterprises. I've spent four years at one company and held four roles there, so I've seen the product from the code, the requirement and the roadmap.</p>
+  </section>
+
+  <section class="section" aria-labelledby="path-heading">
+    <h2 id="path-heading">The path</h2>
+    <ol class="path" role="list" data-reveal>
+      <li><span class="path__year">2022</span><span class="path__role">Software engineer</span><span class="path__note">Backend APIs and reporting modules</span></li>
+      <li><span class="path__year">2023</span><span class="path__role">Product analyst</span><span class="path__note">Requirements, research and analytics</span></li>
+      <li><span class="path__year">2024</span><span class="path__role">Product owner</span><span class="path__note">Built four platform products</span></li>
+      <li class="is-current"><span class="path__year">2026</span><span class="path__role">Product manager</span><span class="path__note">Platform and AI strategy</span></li>
+    </ol>
+  </section>
+
+  <section class="section" aria-labelledby="where-heading">
+    <h2 id="where-heading">Where I work</h2>
+    <div class="mk-prose">
+      <p>ZINFI Technologies builds a partner relationship management platform for large enterprises. Forrester named ZINFI a Leader in The Forrester Wave™: Partner Marketing Automation Platforms, Q2 2025.</p>
+      <p>I own the strategy and roadmap for the platform products every customer runs on: workflow automation, integrations, reporting and a content builder. I also lead our AI platform strategy and how product and engineering work with AI. I report to both the Head of Product and the CEO.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="how-heading">
+    <h2 id="how-heading">How I work</h2>
+    <ul class="principles" role="list">
+      <li class="principle">
+        <h3>Build it before I spec it</h3>
+        <p>I was an engineer first, so I prototype before I write the spec, and the spec is something engineers can build from. A working version in a review beats a description of one.</p>
+      </li>
+      <li class="principle">
+        <h3>Product, or services?</h3>
+        <p>When a customer asks for something, my first question is whether every other customer would want it too. That decides whether it becomes product or stays paid services work.</p>
+      </li>
+      <li class="principle">
+        <h3>AI proposes, a person decides</h3>
+        <p>I build AI into the work, not beside it, and a person signs off on anything that becomes a commitment to a customer.</p>
+      </li>
+      <li class="principle">
+        <h3>Numbers only when measured</h3>
+        <p>I don't put a number on a result until it's measured. Where the evidence is still coming in, the case study says so.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="glance-heading">
+    <h2 id="glance-heading">At a glance</h2>
+    <dl class="glance">
+      <div><dt>Based in</dt><dd>India</dd></div>
+      <div><dt>Experience</dt><dd>4+ years, engineer to product manager</dd></div>
+      <div><dt>Certified</dt><dd>Professional Scrum Product Owner I</dd></div>
+      <div><dt>Languages</dt><dd>English, Hindi, Bengali</dd></div>
+    </dl>
+  </section>
+
+  <section class="section contact" aria-labelledby="talk-heading">
+    <h2 id="talk-heading">Let's talk</h2>
+    <p class="section-note">Bring a messy requirement, and I'll show you how I'd break it down.</p>
+    <ul class="mk-iconlinks">
+      {% if site.booking_url != "" %}<li><a class="mk-iconlink mk-iconlink--primary" href="{{ site.booking_url }}" data-goatcounter-click="about-book" data-goatcounter-title="About: book a call">{% include icon.html name="calendar" %}{{ site.booking_label }}</a></li>{% endif %}
+      {% if site.email != "" %}<li><a class="mk-iconlink" href="mailto:{{ site.email }}" data-goatcounter-click="about-email" data-goatcounter-title="About: email">{% include icon.html name="mail" %}Email</a></li>{% endif %}
+      <li><a class="mk-iconlink" href="{{ '/experience/' | relative_url }}">Full experience</a></li>
+    </ul>
+  </section>
+</div>

@@ -1,0 +1,20 @@
+# The story the site tells, in reading order. This one file decides the order everywhere:
+# the homepage, the Work page and each case study's "Next" link.
+#   work: every case-study folder in the chapter, in reading order
+#   home: the ones the homepage shows for this chapter (1 or 2)
+#   short: the chapter's name on the Work page map
+- title: Turning services work into product
+  short: Services into product
+  line: As product owner I built four platform products. Each one replaced custom work our services team did by hand with product every customer could use.
+  work: [flows, reporting-suite, connectors, content-builder]
+  home: [flows, reporting-suite]
+- title: Building how the product team works
+  short: How the team works
+  line: With the products in place, I wrote the way our product team works and built the view that lets every team see delivery.
+  work: [product-lifecycle, compass]
+  home: [product-lifecycle]
+- title: Bringing AI into the work
+  short: AI in the work
+  line: First an AI assistant for the whole company, then AI in daily product and engineering work, then a requirements tool I built myself with Claude.
+  work: [ai-knowledge-hub, claude-tooling, requirement-360]
+  home: [claude-tooling, requirement-360]

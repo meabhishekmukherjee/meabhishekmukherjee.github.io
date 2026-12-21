@@ -1,0 +1,9 @@
+# Grouped skills, shown on About. Use the same words in case studies so the Work page search finds them.
+- group: Product
+  items: [Strategy and roadmapping, Backlog and prioritization, User stories and acceptance criteria, Requirements and discovery, Productize or customize]
+- group: AI
+  items: [Claude Skills, MCP and plugins, RAG and retrieval evaluation, Prompt and response evaluation, Spec-driven development]
+- group: Data
+  items: [SQL, Power BI Embedded, Pendo, Funnel and cohort analysis, A/B testing]
+- group: Delivery
+  items: [Agile and Scrum (PSPO I), Release readiness and SLAs, Telemetry and KPIs, Azure DevOps]
